@@ -1,0 +1,125 @@
+{
+  "project": "Automarket",
+  "version": 1,
+  "mode": "design / synthetic",
+  "current": "M0",
+  "next": "Review PRD, architecture and product prototype; approve or revise M0.",
+  "milestones": [
+    {
+      "id": "M0",
+      "title": "Discovery & design",
+      "status": "review",
+      "gate": "PRD, design brief, architecture, traceability, prototype and acceptance targets",
+      "approval": null,
+      "evidence": [
+        {
+          "command": "python -m engineering.check && python -m unittest discover -s tests -v",
+          "result": "State schema valid; 4 tests passed. This is foundation verification, not product evaluation.",
+          "date": "2026-12-08",
+          "reference": "tests/test_state.py"
+        },
+        {
+          "command": "Local HTTP smoke test: GET /, /prototype, /api/state, /api/doc?path=AGENTS.md; attempted traversal",
+          "result": "All four expected endpoints returned 200; traversal returned 404.",
+          "date": "2026-12-08",
+          "reference": "engineering/studio.py"
+        }
+      ]
+    },
+    {
+      "id": "M1",
+      "title": "Feasibility spike",
+      "status": "pending",
+      "gate": "Structured output + HubSpot test tenant and threat model",
+      "approval": null,
+      "evidence": []
+    },
+    {
+      "id": "M2",
+      "title": "Walking skeleton",
+      "status": "pending",
+      "gate": "Signal to governed CRM write-back",
+      "approval": null,
+      "evidence": []
+    },
+    {
+      "id": "M3",
+      "title": "Behavioral nurture",
+      "status": "pending",
+      "gate": "Grounded draft, consent, sandbox delivery",
+      "approval": null,
+      "evidence": []
+    },
+    {
+      "id": "M4",
+      "title": "Campaign optimization",
+      "status": "pending",
+      "gate": "Constrained budgets, creative pause, feedback",
+      "approval": null,
+      "evidence": []
+    },
+    {
+      "id": "M5",
+      "title": "Evaluation & hardening",
+      "status": "pending",
+      "gate": "Baselines, held-out evals, reliability and security",
+      "approval": null,
+      "evidence": []
+    },
+    {
+      "id": "M6",
+      "title": "Portfolio release",
+      "status": "pending",
+      "gate": "Reproducible demo and signed release",
+      "approval": null,
+      "evidence": []
+    }
+  ],
+  "risks": [
+    {
+      "title": "HubSpot test tenant credentials and scopes",
+      "status": "open",
+      "mitigation": "Verify in M1; synthetic fallback until authorized."
+    },
+    {
+      "title": "LLM provider credentials and model cost",
+      "status": "open",
+      "mitigation": "Verify provider access; deterministic fixture first."
+    },
+    {
+      "title": "Attribution validity",
+      "status": "open",
+      "mitigation": "Use seeded simulator and label results; do not claim real lift."
+    }
+  ],
+  "documents": [
+    {
+      "title": "Product charter",
+      "path": "docs/product/PRD.md"
+    },
+    {
+      "title": "System design",
+      "path": "docs/architecture/SYSTEM.md"
+    },
+    {
+      "title": "Design target",
+      "path": "docs/design/DESIGN.md"
+    },
+    {
+      "title": "Traceability",
+      "path": "docs/engineering/TRACEABILITY.md"
+    },
+    {
+      "title": "Acceptance gates",
+      "path": "docs/engineering/ACCEPTANCE.md"
+    },
+    {
+      "title": "Coding-agent contract",
+      "path": "AGENTS.md"
+    },
+    {
+      "title": "Handoff",
+      "path": "engineering/HANDOFF.md"
+    }
+  ]
+}
